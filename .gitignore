@@ -1,0 +1,5 @@
+.cache
+logs
+tmp
+build.rbxlx
+sourcemap.json

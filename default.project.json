@@ -1,0 +1,23 @@
+{
+  "name": "BankTycoonExample",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "BankTycoonServer": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "BankTycoonClient": {
+          "$path": "src/client"
+        }
+      }
+    }
+  }
+}
