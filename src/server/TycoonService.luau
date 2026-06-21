@@ -67,6 +67,9 @@ local function resetTycoon()
 		state.map.Root:SetAttribute("OwnerUserId", 0)
 		state.map.Root:SetAttribute("OwnerName", "")
 		state.map.ClaimPrompt.Enabled = true
+		if state.map.ClaimStatusText then
+			state.map.ClaimStatusText.Text = "CLAIM BANK"
+		end
 		for _, upgrade in ipairs(state.upgrades) do
 			setUpgradeVisible(upgrade, false)
 		end
@@ -82,6 +85,9 @@ local function claimBank(player)
 	state.owner = player
 	state.map.Root:SetAttribute("OwnerUserId", player.UserId)
 	state.map.Root:SetAttribute("OwnerName", player.Name)
+	if state.map.ClaimStatusText then
+		state.map.ClaimStatusText.Text = "OWNED BY " .. player.Name
+	end
 
 	local cash = getLeaderValue(player, "Cash")
 	local income = getLeaderValue(player, "IncomePerTick")

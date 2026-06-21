@@ -92,6 +92,8 @@ local function refresh()
 	end
 end
 
+task.defer(refresh)
+
 task.spawn(function()
 	local leaderstats = player:WaitForChild("leaderstats")
 	cash = leaderstats:WaitForChild("Cash")
@@ -107,5 +109,3 @@ task.spawn(function()
 	map:GetAttributeChangedSignal("OwnerUserId"):Connect(refresh)
 	refresh()
 end)
-
-refresh()

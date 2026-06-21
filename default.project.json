@@ -8,16 +8,10 @@
       }
     },
     "ServerScriptService": {
-      "BankTycoonServer": {
-        "$path": "src/server"
-      }
+      "$path": "src/server"
     },
-    "StarterPlayer": {
-      "StarterPlayerScripts": {
-        "BankTycoonClient": {
-          "$path": "src/client"
-        }
-      }
+    "StarterGui": {
+      "$path": "src/client"
     }
   }
 }

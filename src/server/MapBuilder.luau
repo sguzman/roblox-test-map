@@ -399,6 +399,7 @@ function MapBuilder.build()
 		Root = map,
 		ClaimPrompt = claimPrompt,
 		ClaimClick = claimClick,
+		ClaimStatusText = claimSignLabel,
 		UpgradeDefinitions = upgradeDefinitions,
 		SetVisualsVisible = setVisualsVisible,
 		ProgressText = text,
