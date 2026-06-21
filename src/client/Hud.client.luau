@@ -2,14 +2,12 @@ local Players = game:GetService("Players")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
-local leaderstats = player:WaitForChild("leaderstats")
-local cash = leaderstats:WaitForChild("Cash")
-local income = leaderstats:WaitForChild("IncomePerTick")
 
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "BankTycoonHud"
 screenGui.ResetOnSpawn = false
 screenGui.IgnoreGuiInset = true
+screenGui.DisplayOrder = 1000
 screenGui.Parent = playerGui
 
 local container = Instance.new("Frame")
@@ -68,9 +66,21 @@ local incomeLine = makeLine(72, "Income", Color3.fromRGB(173, 229, 165))
 local hintLine = makeLine(100, "Hint", Color3.fromRGB(201, 207, 218))
 hintLine.TextSize = 14
 
+local cash
+local income
+
 local function refresh()
-	cashLine.Text = "Cash: $" .. tostring(cash.Value)
-	incomeLine.Text = "Income: +" .. tostring(income.Value) .. " / tick"
+	if cash then
+		cashLine.Text = "Cash: $" .. tostring(cash.Value)
+	else
+		cashLine.Text = "Cash: loading..."
+	end
+
+	if income then
+		incomeLine.Text = "Income: +" .. tostring(income.Value) .. " / tick"
+	else
+		incomeLine.Text = "Income: loading..."
+	end
 
 	local map = workspace:FindFirstChild("BankTycoonMap")
 	if map and map:GetAttribute("OwnerUserId") == player.UserId then
@@ -82,9 +92,14 @@ local function refresh()
 	end
 end
 
-cash.Changed:Connect(refresh)
-income.Changed:Connect(refresh)
 task.spawn(function()
+	local leaderstats = player:WaitForChild("leaderstats")
+	cash = leaderstats:WaitForChild("Cash")
+	income = leaderstats:WaitForChild("IncomePerTick")
+
+	cash.Changed:Connect(refresh)
+	income.Changed:Connect(refresh)
+
 	while not workspace:FindFirstChild("BankTycoonMap") do
 		task.wait(0.25)
 	end

@@ -308,10 +308,33 @@ function MapBuilder.build()
 	buildBankShell(map)
 
 	local upgradeRoot = createModel(map, "UpgradeRoot")
-	local claimPadModel, claimPrompt = buildUpgradePad(upgradeRoot, "Claim Bank", Vector3.new(-80, 1.5, 78), 0)
+	local claimPadModel, claimPrompt = buildUpgradePad(upgradeRoot, "Claim Bank", Vector3.new(0, 1.5, 56), 0)
 	claimPrompt.ActionText = "Claim"
 	claimPrompt.ObjectText = "Front Desk"
+	claimPrompt.HoldDuration = 0.15
+	claimPrompt.MaxActivationDistance = 18
 	claimPadModel.Name = "ClaimPad"
+	claimPadModel:SetAttribute("IsClaimPad", true)
+	local claimClick = Instance.new("ClickDetector")
+	claimClick.MaxActivationDistance = 24
+	claimClick.Parent = claimPadModel:WaitForChild("Base")
+	local claimBeacon = createPart(map, "ClaimBeacon", Vector3.new(4, 14, 4), CFrame.new(0, 8, 51), COLORS.Gold, Enum.Material.Neon)
+	claimBeacon.CanCollide = false
+	local claimSign = Instance.new("BillboardGui")
+	claimSign.Name = "ClaimSign"
+	claimSign.Size = UDim2.fromOffset(240, 100)
+	claimSign.StudsOffset = Vector3.new(0, 7, 0)
+	claimSign.AlwaysOnTop = true
+	claimSign.Parent = claimBeacon
+	local claimSignLabel = Instance.new("TextLabel")
+	claimSignLabel.BackgroundTransparency = 1
+	claimSignLabel.Size = UDim2.fromScale(1, 1)
+	claimSignLabel.Font = Enum.Font.GothamBlack
+	claimSignLabel.Text = "CLAIM BANK"
+	claimSignLabel.TextColor3 = Color3.fromRGB(255, 248, 222)
+	claimSignLabel.TextScaled = true
+	claimSignLabel.TextStrokeTransparency = 0.4
+	claimSignLabel.Parent = claimSign
 
 	local upgradeDefinitions = {}
 	local visualBuilders = {
@@ -361,7 +384,7 @@ function MapBuilder.build()
 	text.TextColor3 = Color3.fromRGB(252, 242, 216)
 	text.TextScaled = true
 	text.TextWrapped = true
-	text.Text = "Claim the bank to unlock upgrades."
+		text.Text = "Claim the glowing pad in front of the bank to unlock upgrades."
 	text.Parent = ui
 
 	Lighting.Technology = Enum.Technology.Future
@@ -375,6 +398,7 @@ function MapBuilder.build()
 	return {
 		Root = map,
 		ClaimPrompt = claimPrompt,
+		ClaimClick = claimClick,
 		UpgradeDefinitions = upgradeDefinitions,
 		SetVisualsVisible = setVisualsVisible,
 		ProgressText = text,

@@ -132,6 +132,10 @@ local function bindPrompts()
 		claimBank(player)
 	end)
 
+	state.map.ClaimClick.MouseClick:Connect(function(player)
+		claimBank(player)
+	end)
+
 	for _, upgrade in ipairs(state.upgrades) do
 		setPromptLabel(upgrade.Prompt, upgrade.Unlocked, upgrade.Price)
 		upgrade.Prompt.Enabled = false
